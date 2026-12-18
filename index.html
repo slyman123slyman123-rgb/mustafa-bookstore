@@ -670,61 +670,62 @@
 
       <!-- ADMIN TAB 4: CLOUD SYNC & FREE HOSTING -->
       <div id="admin-tab-cloud" class="admin-tab-panel hidden space-y-6">
-        <!-- Cloud Sync Card -->
-        <div class="bg-white rounded-2xl border border-[#E5DEC9] p-6 space-y-5 shadow-sm">
+        <!-- GitHub Direct Auto-Sync Card -->
+        <div class="bg-white rounded-2xl border border-[#E5DEC9] p-5 sm:p-6 space-y-5 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h3 class="font-bold text-lg text-[#103B36] flex items-center gap-2">
-                <i data-lucide="cloud" class="w-5 h-5 text-[#C59B43]"></i>
-                ربط السحابة الإلكترونية والمزامنة مع العملاء
+                <i data-lucide="git-branch" class="w-5 h-5 text-[#C59B43]"></i>
+                المزامنة التلقائية مع مستودع GitHub
               </h3>
-              <p class="text-xs text-[#655C52] mt-1">اربط المتجر بأي نقطة HTTPS JSON عامة (مثل <strong>JSONBin.io</strong> أو <strong>Supabase REST</strong> أو <strong>Firebase Realtime DB</strong>) لرفع تعديلاتك ومزامنتها تلقائياً عند العملاء.</p>
+              <p class="text-xs text-[#655C52] mt-1">مربوط مسبقاً بملف <code>data.json</code> داخل المستودع ليظهر أي تعديل عند الزبائن تلقائياً دون إعادة رفع <code>index.html</code>.</p>
             </div>
-            <div id="cloudLastSyncLabel" class="text-xs px-3 py-1.5 rounded-full bg-[#F9F6F0] border border-[#E5DEC9] text-[#655C52]">لم تتم المزامنة بعد</div>
+            <div id="cloudLastSyncLabel" class="text-xs px-3 py-1.5 rounded-full bg-[#F9F6F0] border border-[#E5DEC9] text-[#655C52]">جاهز للربط</div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="md:col-span-2">
-              <label class="block text-xs font-semibold text-[#4A423A] mb-1">رابط السحابة (HTTPS Endpoint URL)</label>
-              <input id="cloudEndpointInput" type="url" dir="ltr" placeholder="https://api.jsonbin.io/v3/b/YOUR_BIN_ID" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm text-left" />
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-[#4A423A] mb-1">اسم الحساب (Owner)</label>
+              <input id="ghOwnerInput" type="text" dir="ltr" value="slyman123slyman123-rgb" class="w-full px-3.5 py-2 rounded-xl border border-[#E5DEC9] text-xs sm:text-sm text-left bg-[#F9F6F0]" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#4A423A] mb-1">مفتاح الوصول (اختياري — X-Master-Key أو Bearer)</label>
-              <input id="cloudApiKeyInput" type="password" dir="ltr" placeholder="أدخل المفتاح السري للمزامنة (إن وجد)" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm text-left" />
+              <label class="block text-xs font-semibold text-[#4A423A] mb-1">اسم المستودع (Repo)</label>
+              <input id="ghRepoInput" type="text" dir="ltr" value="mustafa-bookstore" class="w-full px-3.5 py-2 rounded-xl border border-[#E5DEC9] text-xs sm:text-sm text-left bg-[#F9F6F0]" />
             </div>
             <div>
-              <label class="block text-xs font-semibold text-[#4A423A] mb-1">نوع الخدمة السحابية</label>
-              <select id="cloudProviderSelect" class="w-full px-3 py-2.5 rounded-xl border border-[#E5DEC9] text-sm bg-white">
-                <option value="jsonbin">JSONBin.io (الأسهل والمجاني)</option>
-                <option value="firebase">Firebase Realtime Database (.json)</option>
-                <option value="generic">رابط REST JSON مخصص (GET / PUT)</option>
-              </select>
+              <label class="block text-xs font-semibold text-[#4A423A] mb-1">الفرع / الملف</label>
+              <input id="ghBranchInput" type="text" dir="ltr" value="main" class="w-full px-3.5 py-2 rounded-xl border border-[#E5DEC9] text-xs sm:text-sm text-left bg-[#F9F6F0]" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-xs font-semibold text-[#103B36] mb-1">رمز GitHub Token (يُحفظ على جهازك فقط ولا يُنشر أبداً)</label>
+              <input id="ghTokenInput" type="password" dir="ltr" placeholder="ghp_... أو github_pat_..." autocomplete="off" class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DEC9] text-sm text-left" />
             </div>
           </div>
 
           <label class="flex items-center gap-2 text-xs text-[#4A423A] cursor-pointer">
-            <input id="cloudAutoPullInput" type="checkbox" class="w-4 h-4 accent-[#103B36]" />
-            <span>جلب التحديثات تلقائياً من السحابة عند فتح الموقع من قِبل العميل</span>
+            <input id="ghAutoSyncInput" type="checkbox" checked class="w-4 h-4 accent-[#103B36]" />
+            <span>مزامنة تلقائية فورية إلى المستودع عند إضافة أو تعديل أي رواية أو إعداد</span>
           </label>
 
-          <div class="flex flex-wrap gap-2.5 pt-2">
+          <div class="flex flex-wrap gap-2.5 pt-1">
             <button type="button" id="saveCloudCfgBtn" class="bg-[#F3E8CE] text-[#103B36] px-4 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 hover:bg-[#ead9b3]">
               <i data-lucide="save" class="w-4 h-4"></i>
-              حفظ الإعدادات
+              حفظ الرمز
             </button>
             <button type="button" id="pushCloudBtn" class="emerald-gradient text-white px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 hover:opacity-95">
-              <i data-lucide="cloud-upload" class="w-4 h-4 text-[#DFBE6F]"></i>
-              رفع تعديلاتي إلى السحابة
+              <i data-lucide="upload-cloud" class="w-4 h-4 text-[#DFBE6F]"></i>
+              رفع الآن إلى المستودع
             </button>
-            <button type="button" id="pullCloudBtn" class="border border-[#103B36] text-[#103B36] px-5 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 hover:bg-[#103B36]/5">
-              <i data-lucide="cloud-download" class="w-4 h-4"></i>
-              جلب أحدث نسخة من السحابة
+            <button type="button" id="pullCloudBtn" class="border border-[#103B36] text-[#103B36] px-4 py-2.5 rounded-xl text-sm font-bold inline-flex items-center gap-1.5 hover:bg-[#103B36]/5">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+              جلب من المستودع
             </button>
           </div>
 
           <div class="p-4 rounded-xl bg-[#F9F6F0] border border-[#E5DEC9] text-xs text-[#4A423A] leading-6">
-            <strong>كيف تزامن بياناتك مجاناً؟</strong>
-            أنشئ حساباً مجانياً على <a href="https://jsonbin.io" target="_blank" rel="noopener" class="underline text-[#103B36] font-semibold">JSONBin.io</a> أو <a href="https://firebase.google.com" target="_blank" rel="noopener" class="underline text-[#103B36] font-semibold">Firebase</a>، الصق الرابط والمفتاح هنا واضغط «رفع تعديلاتي». يتم حفظ نسخة احتياطية محلياً دائماً، ويمكنك أيضاً استخدام أزرار التصدير والاستيراد بالأسفل.
+            <strong>كيف تجلب رمز GitHub مرة واحدة فقط؟</strong>
+            من GitHub ادخل إلى <strong>Settings ← Developer settings ← Personal access tokens ← Tokens (classic)</strong> ← أنشئ رمزاً بصلاحية <strong><code>repo</code></strong> ثم الصقه بالأعلى واضغط <strong>«حفظ الرمز»</strong> ثم <strong>«رفع الآن إلى المستودع»</strong>.
+            <br />الرمز يبقى مخزّناً في متصفحك فقط ولا يظهر في الكود العام أو في <code>data.json</code>.
           </div>
         </div>
 
@@ -995,6 +996,7 @@
     (function () {
       const STORAGE_KEY = 'mustafa_alnasser_store_v1';
       const CART_KEY = 'mustafa_alnasser_cart_v1';
+      const GH_TOKEN_KEY = 'mustafa_alnasser_gh_token_v1';
 
       const COVER_SAMPLES = [
         'data:image/webp;base64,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',
@@ -1027,10 +1029,12 @@
           ]
         },
         cloud: {
-          provider: 'jsonbin',
-          endpoint: '',
-          apiKey: '',
-          autoPull: false,
+          provider: 'github',
+          owner: 'slyman123slyman123-rgb',
+          repo: 'mustafa-bookstore',
+          branch: 'main',
+          path: 'data.json',
+          autoSync: true,
           lastSyncAt: ''
         },
         books: [
@@ -1154,6 +1158,7 @@
       function saveState() {
         state.updatedAt = new Date().toISOString();
         safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+        scheduleAutoPush();
       }
 
       function loadCart() {
@@ -1407,16 +1412,17 @@
         const dot = document.getElementById('syncDot');
         const pill = document.getElementById('syncPillLabel');
         const lastSync = document.getElementById('cloudLastSyncLabel');
-        if (state.cloud.endpoint) {
+        const hasToken = !!getGhToken();
+        if (hasToken) {
           dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-          pill.textContent = 'سحابي متصل';
+          pill.textContent = 'GitHub متصل';
           lastSync.textContent = state.cloud.lastSyncAt
             ? 'آخر مزامنة: ' + state.cloud.lastSyncAt
-            : 'الرابط محفوظ (جاهز للمزامنة)';
+            : 'الرمز محفوظ (جاهز للمزامنة)';
         } else {
           dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-          pill.textContent = 'حفظ محلي';
-          lastSync.textContent = 'غير مربوط بالسحابة بعد';
+          pill.textContent = 'GitHub غير مرتبط';
+          lastSync.textContent = 'أدخل رمز GitHub للتفعيل';
         }
 
         // Populate WhatsApp target dropdown in cart
@@ -1748,10 +1754,11 @@
         document.getElementById('cfgDefaultDeliveryFee').value = s.defaultDeliveryFee || 0;
         document.getElementById('cfgFreeDeliveryThreshold').value = s.freeDeliveryThreshold || 0;
 
-        document.getElementById('cloudEndpointInput').value = state.cloud.endpoint || '';
-        document.getElementById('cloudApiKeyInput').value = state.cloud.apiKey || '';
-        document.getElementById('cloudProviderSelect').value = state.cloud.provider || 'jsonbin';
-        document.getElementById('cloudAutoPullInput').checked = !!state.cloud.autoPull;
+        document.getElementById('ghOwnerInput').value = state.cloud.owner || 'slyman123slyman123-rgb';
+        document.getElementById('ghRepoInput').value = state.cloud.repo || 'mustafa-bookstore';
+        document.getElementById('ghBranchInput').value = state.cloud.branch || 'main';
+        document.getElementById('ghTokenInput').value = getGhToken();
+        document.getElementById('ghAutoSyncInput').checked = state.cloud.autoSync !== false;
 
         renderAdminBooksList();
         renderAdminZonesList();
@@ -1883,75 +1890,150 @@
         reader.readAsDataURL(file);
       }
 
-      // Cloud Sync Functions
-      async function pushToCloud() {
-        const endpoint = state.cloud.endpoint.trim();
-        if (!endpoint || !endpoint.startsWith('https://')) {
-          showToast('أدخل رابط سحابي HTTPS صحيح في تبويب «السحابة والنشر المجاني» أولاً.', 'warning');
-          switchView('admin');
-          switchAdminTab('cloud');
+      // GitHub Repository Direct Sync Helpers
+      function getGhToken() {
+        return (safeGetStorage(GH_TOKEN_KEY) || '').trim();
+      }
+
+      function setGhToken(tok) {
+        const clean = String(tok || '').trim();
+        if (clean) safeSetStorage(GH_TOKEN_KEY, clean);
+        else {
+          try { window.localStorage.removeItem(GH_TOKEN_KEY); } catch (e) {}
+        }
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let binary = '';
+        const chunk = 0x8000;
+        for (let i = 0; i < bytes.length; i += chunk) {
+          binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+        }
+        return btoa(binary);
+      }
+
+      function getPublicDataPayload() {
+        return {
+          updatedAt: state.updatedAt || new Date().toISOString(),
+          settings: state.settings,
+          books: state.books
+        };
+      }
+
+      let autoPushTimer = null;
+      function scheduleAutoPush() {
+        if (!isAdminUnlocked || state.cloud.autoSync === false || !getGhToken()) return;
+        clearTimeout(autoPushTimer);
+        autoPushTimer = setTimeout(() => { pushToCloud(true); }, 900);
+      }
+
+      async function pushToCloud(isAuto) {
+        const token = getGhToken();
+        const owner = (state.cloud.owner || 'slyman123slyman123-rgb').trim();
+        const repo = (state.cloud.repo || 'mustafa-bookstore').trim();
+        const branch = (state.cloud.branch || 'main').trim();
+        const filePath = (state.cloud.path || 'data.json').trim();
+
+        if (!token) {
+          if (!isAuto) {
+            showToast('أدخل رمز GitHub Token في تبويب «النسخ والسحابة» أولاً.', 'warning');
+            switchView('admin');
+            switchAdminTab('cloud');
+          }
           return;
         }
-        const headers = { 'Content-Type': 'application/json' };
-        if (state.cloud.apiKey) {
-          if (state.cloud.provider === 'jsonbin') {
-            headers['X-Master-Key'] = state.cloud.apiKey;
-          } else if (state.cloud.provider === 'generic') {
-            headers['Authorization'] = 'Bearer ' + state.cloud.apiKey;
-          }
-        }
-        const payload = {
-          settings: state.settings,
-          books: state.books,
-          updatedAt: new Date().toISOString()
+
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
+        const headers = {
+          'Authorization': 'Bearer ' + token,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
         };
+
         try {
-          const res = await fetch(endpoint, {
+          let sha = '';
+          const getRes = await fetch(apiUrl + '?ref=' + encodeURIComponent(branch) + '&t=' + Date.now(), {
+            method: 'GET',
+            headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+          });
+          if (getRes.ok) {
+            const existing = await getRes.json();
+            sha = existing.sha || '';
+          } else if (getRes.status !== 404) {
+            throw new Error('HTTP ' + getRes.status + ' (تأكد من صلاحية الرمز repo)');
+          }
+
+          const payload = getPublicDataPayload();
+          const jsonStr = JSON.stringify(payload, null, 2);
+          const body = {
+            message: 'تحديث بيانات متجر كتب مصطفى الناصر',
+            content: utf8ToBase64(jsonStr),
+            branch
+          };
+          if (sha) body.sha = sha;
+
+          const putRes = await fetch(apiUrl, {
             method: 'PUT',
             headers,
-            body: JSON.stringify(payload)
+            body: JSON.stringify(body)
           });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
+          if (!putRes.ok) {
+            let detail = 'HTTP ' + putRes.status;
+            try {
+              const errJson = await putRes.json();
+              if (errJson && errJson.message) detail += ' — ' + errJson.message;
+            } catch (e) {}
+            throw new Error(detail);
+          }
+
           state.cloud.lastSyncAt = new Date().toLocaleString('ar-SY');
-          saveState();
+          safeSetStorage(STORAGE_KEY, JSON.stringify(state));
           renderSettings();
-          showToast('تم رفع ومزامنة بيانات المتجر إلى السحابة بنجاح.');
+          showToast(isAuto ? 'تمت المزامنة التلقائية مع مستودع GitHub.' : 'تم رفع البيانات إلى مستودع GitHub بنجاح.');
         } catch (err) {
-          showToast('تعذّر الاتصال بالسحابة: ' + (err.message || 'خطأ في الشبكة'), 'error');
+          showToast('تعذّرت المزامنة مع GitHub: ' + (err.message || 'خطأ في الاتصال'), 'error');
         }
       }
 
       async function pullFromCloud(silent) {
-        const endpoint = state.cloud.endpoint.trim();
-        if (!endpoint || !endpoint.startsWith('https://')) {
-          if (!silent) showToast('أدخل رابط سحابي HTTPS صحيح أولاً.', 'warning');
-          return;
-        }
-        const headers = {};
-        if (state.cloud.apiKey) {
-          if (state.cloud.provider === 'jsonbin') {
-            headers['X-Master-Key'] = state.cloud.apiKey;
-          } else if (state.cloud.provider === 'generic') {
-            headers['Authorization'] = 'Bearer ' + state.cloud.apiKey;
+        const owner = (state.cloud.owner || 'slyman123slyman123-rgb').trim();
+        const repo = (state.cloud.repo || 'mustafa-bookstore').trim();
+        const branch = (state.cloud.branch || 'main').trim();
+        const filePath = (state.cloud.path || 'data.json').trim();
+
+        const candidates = [
+          './' + filePath + '?t=' + Date.now(),
+          `https://raw.githubusercontent.com/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/${encodeURIComponent(branch)}/${filePath}?t=${Date.now()}`
+        ];
+
+        for (let i = 0; i < candidates.length; i++) {
+          try {
+            const res = await fetch(candidates[i], { cache: 'no-store' });
+            if (!res.ok) continue;
+            const data = await res.json();
+            if (!data || !Array.isArray(data.books)) continue;
+
+            const remoteTime = data.updatedAt ? Date.parse(data.updatedAt) || 0 : 0;
+            const localTime = state.updatedAt ? Date.parse(state.updatedAt) || 0 : 0;
+            if (!silent || remoteTime >= localTime || !safeGetStorage(STORAGE_KEY)) {
+              state.books = data.books;
+              if (data.settings) {
+                state.settings = Object.assign(clone(DEFAULT_STATE.settings), data.settings);
+              }
+              if (data.updatedAt) state.updatedAt = data.updatedAt;
+              state.cloud.lastSyncAt = new Date().toLocaleString('ar-SY');
+              safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+              renderAll();
+              if (!silent) showToast('تم جلب أحدث نسخة من المستودع بنجاح.');
+            }
+            return true;
+          } catch (err) {
+            // Try next candidate
           }
         }
-        try {
-          const res = await fetch(endpoint, { method: 'GET', headers });
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const json = await res.json();
-          const data = json && json.record ? json.record : json;
-          if (!data || !Array.isArray(data.books)) throw new Error('صيغة البيانات غير مطابقة');
-          state.books = data.books;
-          if (data.settings) {
-            state.settings = Object.assign(clone(state.settings), data.settings);
-          }
-          state.cloud.lastSyncAt = new Date().toLocaleString('ar-SY');
-          saveState();
-          renderAll();
-          if (!silent) showToast('تم جلب أحدث نسخة من السحابة بنجاح.');
-        } catch (err) {
-          if (!silent) showToast('فشل الجلب من السحابة: ' + (err.message || 'خطأ في الاتصال'), 'error');
-        }
+        if (!silent) showToast('لم يُعثر على ملف data.json بعد — اضغط «رفع الآن إلى المستودع» لإنشائه تلقائياً.', 'warning');
+        return false;
       }
 
       function downloadPublishHtml() {
@@ -1974,11 +2056,13 @@
         }
         // Never leak cloud API keys inside published public HTML
         const publicCloud = {
-          provider: state.cloud.provider || 'jsonbin',
-          endpoint: state.cloud.autoPull ? (state.cloud.endpoint || '') : '',
-          apiKey: '',
-          autoPull: !!state.cloud.autoPull,
-          lastSyncAt: state.cloud.lastSyncAt || ''
+          provider: 'github',
+          owner: state.cloud.owner || 'slyman123slyman123-rgb',
+          repo: state.cloud.repo || 'mustafa-bookstore',
+          branch: state.cloud.branch || 'main',
+          path: state.cloud.path || 'data.json',
+          autoSync: true,
+          lastSyncAt: ''
         };
         const dataScript = document.createElement('script');
         dataScript.id = 'bakedStoreState';
@@ -2322,28 +2406,30 @@
           showToast('تم حفظ إعدادات ورسوم التوصيل.');
         });
 
-        // Admin: Cloud & Backup
+        // Admin: GitHub Direct Sync & Backup
+        function readGhFormIntoState() {
+          state.cloud.provider = 'github';
+          state.cloud.owner = document.getElementById('ghOwnerInput').value.trim() || 'slyman123slyman123-rgb';
+          state.cloud.repo = document.getElementById('ghRepoInput').value.trim() || 'mustafa-bookstore';
+          state.cloud.branch = document.getElementById('ghBranchInput').value.trim() || 'main';
+          state.cloud.path = 'data.json';
+          state.cloud.autoSync = document.getElementById('ghAutoSyncInput').checked;
+          setGhToken(document.getElementById('ghTokenInput').value.trim());
+        }
         document.getElementById('saveCloudCfgBtn').addEventListener('click', () => {
-          state.cloud.endpoint = document.getElementById('cloudEndpointInput').value.trim();
-          state.cloud.apiKey = document.getElementById('cloudApiKeyInput').value.trim();
-          state.cloud.provider = document.getElementById('cloudProviderSelect').value;
-          state.cloud.autoPull = document.getElementById('cloudAutoPullInput').checked;
-          saveState();
+          readGhFormIntoState();
+          safeSetStorage(STORAGE_KEY, JSON.stringify(state));
           renderSettings();
-          showToast('تم حفظ إعدادات الربط السحابي.');
+          showToast('تم حفظ إعدادات ربط GitHub على جهازك.');
         });
         document.getElementById('pushCloudBtn').addEventListener('click', () => {
-          state.cloud.endpoint = document.getElementById('cloudEndpointInput').value.trim();
-          state.cloud.apiKey = document.getElementById('cloudApiKeyInput').value.trim();
-          state.cloud.provider = document.getElementById('cloudProviderSelect').value;
-          saveState();
-          pushToCloud();
+          readGhFormIntoState();
+          safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+          pushToCloud(false);
         });
         document.getElementById('pullCloudBtn').addEventListener('click', () => {
-          state.cloud.endpoint = document.getElementById('cloudEndpointInput').value.trim();
-          state.cloud.apiKey = document.getElementById('cloudApiKeyInput').value.trim();
-          state.cloud.provider = document.getElementById('cloudProviderSelect').value;
-          saveState();
+          readGhFormIntoState();
+          safeSetStorage(STORAGE_KEY, JSON.stringify(state));
           pullFromCloud(false);
         });
 
@@ -2442,9 +2528,7 @@
       bindEvents();
       switchView('store');
       renderAll();
-      if (state.cloud.autoPull && state.cloud.endpoint) {
-        pullFromCloud(true);
-      }
+      pullFromCloud(true);
     })();
   </script>
 </body>
